@@ -1,0 +1,193 @@
+/* ===========================
+   CSS 變數 / 配色
+   =========================== */
+:root {
+  --bg: #1a1a2e;
+  --panel: #16213e;
+  --board-color: #dcb06a;
+  --board-line: rgba(0, 0, 0, 0.55);
+  --cell: 38px;
+  --stone-size: 30px;
+  --black-stone: #111;
+  --white-stone: #f5f5f5;
+  --accent: #e2b96f;
+  --text: #f0f0f0;
+  --btn-bg: #9b59b6;
+  --status-win: #2ecc71;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ===========================
+   標題與說明
+   =========================== */
+.title {
+  font-size: 1.8rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.intro {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* ===========================
+   狀態列
+   =========================== */
+.status {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.5rem 1.2rem;
+  background: var(--panel);
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  min-width: 200px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.status.win {
+  color: var(--status-win);
+  border-color: var(--status-win);
+}
+
+/* ===========================
+   棋盤
+   =========================== */
+.board {
+  /* 棋盤底色 */
+  background-color: var(--board-color);
+  /* 用 background-image 畫格線：線落在每格的正中心 */
+  background-image:
+    linear-gradient(var(--board-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--board-line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: calc(var(--cell) / 2) calc(var(--cell) / 2);
+
+  display: grid;
+  grid-template-columns: repeat(15, var(--cell));
+  grid-template-rows: repeat(15, var(--cell));
+
+  border: 3px solid #7a5c2e;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  /* 讓棋盤在小螢幕時可以橫向捲動 */
+  overflow: auto;
+  max-width: 100%;
+}
+
+/* ===========================
+   棋盤格子 (交叉點)
+   =========================== */
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+/* hover 落子提示 (無棋子時才顯示) */
+.cell:not(.occupied):hover::after {
+  content: '';
+  width: var(--stone-size);
+  height: var(--stone-size);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  position: absolute;
+}
+
+/* ===========================
+   棋子
+   =========================== */
+.stone {
+  width: var(--stone-size);
+  height: var(--stone-size);
+  border-radius: 50%;
+  position: absolute;
+  pointer-events: none;
+  animation: placeStone 0.15s ease-out;
+}
+
+.stone.black {
+  background: radial-gradient(circle at 35% 35%, #555, #111);
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.stone.white {
+  background: radial-gradient(circle at 35% 35%, #fff, #ccc);
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 天元與星位標記 */
+.cell.star::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--board-line);
+  position: absolute;
+  z-index: 0;
+}
+
+/* ===========================
+   按鈕
+   =========================== */
+.btn {
+  background: var(--btn-bg);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.8rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #8e44ad;
+}
+
+/* ===========================
+   落子動畫
+   =========================== */
+@keyframes placeStone {
+  from { transform: scale(0.4); opacity: 0.5; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ===========================
+   手機適配
+   =========================== */
+@media (max-width: 600px) {
+  :root { --cell: 30px; --stone-size: 24px; }
+  .title { font-size: 1.4rem; }
+}
